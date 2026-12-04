@@ -24,7 +24,7 @@ concurrency: refresh-dashboard
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 
@@ -38,6 +38,14 @@ jobs:
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: python scripts/build.py ${{ inputs.bootstrap && '--bootstrap' || '' }} --from-run "${{ inputs.apify_run_id }}"
+
+      - name: Transcribe reels (spoken hook + full script for the TikTok research)
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr > /dev/null
+          pip install -q faster-whisper numpy
+          python scripts/transcribe.py
 
       - name: Save post history
         run: |

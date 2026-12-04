@@ -5,22 +5,16 @@
   "groups": {
     "Large": [
       "allhailbball",
-      "strictlybball",
-      "batboysbaseball"
+      "strictlybball"
     ],
     "Medium": [
       "tyler.m.webb",
       "frankmichaelsmith",
-      "ev_handd",
-      "snapbacksports_",
-      "adambreneman"
+      "ev_handd"
     ],
     "Small": [
-      "gavin.mchughh",
       "adampfaris",
-      "kentsports24",
-      "andrewtalkshoops",
-      "austinfrankln"
+      "kentsports24"
     ]
   },
   "apify": {

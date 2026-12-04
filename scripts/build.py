@@ -61,8 +61,19 @@ def apify_request(method, path, token, body=None, params=None):
     req.add_header("Authorization", f"Bearer {token}")
     if data:
         req.add_header("Content-Type", "application/json")
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return json.loads(resp.read())
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 4:
+                raise
+            log(f"Apify returned {e.code}, retrying in {15 * (attempt + 1)}s")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt == 4:
+                raise
+            log(f"Network error ({e}), retrying in {15 * (attempt + 1)}s")
+        time.sleep(15 * (attempt + 1))
 
 
 def get_token():
